@@ -437,7 +437,15 @@ message("Using libcrypto for libcvmfs_crypto from ${Libcrypto_INCLUDE_DIRS}")
 if (BUILD_CVMFS OR BUILD_LIBCVMFS OR BUILD_SERVER OR BUILD_SERVER_DEBUG OR
     BUILD_UNITTESTS OR BUILD_UNITTESTS_DEBUG OR BUILD_PRELOADER OR
     BUILD_UBENCHMARKS OR BUILD_SHRINKWRAP)
-  find_package (ZLIB REQUIRED)
+  if (BUILTIN_EXTERNALS)
+    # Use the CMake-built zlib from externals subdirectory
+    # The zlib target is made available via the add_subdirectory(externals) call
+    set(ZLIB_LIBRARIES ZLIB::ZLIB)
+    set(ZLIB_INCLUDE_DIRS ${CMAKE_BINARY_DIR}/_deps/zlib_ext-src ${CMAKE_BINARY_DIR}/_deps/zlib_ext-build)
+  else()
+    # Use the system zlib
+    find_package (ZLIB REQUIRED)
+  endif()
   set (INCLUDE_DIRECTORIES ${INCLUDE_DIRECTORIES} ${ZLIB_INCLUDE_DIRS})
 
   find_package (SHA3 REQUIRED)

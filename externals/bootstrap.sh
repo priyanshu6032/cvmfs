@@ -211,10 +211,6 @@ build_lib() {
       patch_external "pacparser" "fix_gcc14.patch"
       do_build "pacparser"
       ;;
-    zlib)
-      do_extract "zlib"         "zlib-${ZLIB_VERSION}.tar.gz"
-      do_build "zlib"
-      ;;
     sparsehash)
       do_extract "sparsehash"   "sparsehash-${SPARSEHASH_VERSION}.tar.gz"
       patch_external "sparsehash"  "fix_sl4_compilation.patch"          \
@@ -290,7 +286,7 @@ if [ x"$BUILTIN_EXTERNALS_LIST" != x"" ] && ! echo ";${BUILTIN_EXTERNALS_LIST};"
     missing_libs=$(echo "$BUILTIN_EXTERNALS_LIST" | tr ';' ' ')
     echo "Bootstrap - Using custom externals list: $missing_libs"
 else
-    missing_libs="libcurl libcrypto pacparser zlib sparsehash leveldb maxminddb protobuf sqlite3 sha3"
+    missing_libs="libcurl libcrypto pacparser sparsehash leveldb maxminddb protobuf sqlite3 sha3"
 
     if [ x"$BUILD_UBENCHMARKS" != x"" ]; then
         missing_libs="$missing_libs googlebench"
